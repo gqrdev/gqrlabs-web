@@ -1,21 +1,19 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/alpine
 {
 	"name": "Alpine",
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"remoteUser": "vscode",
+	"forwardPorts": [4321],
+	"features": {
+		"ghcr.io/devcontainers/features/node:2.1.2": {
+			"version": "24",
+			"nodeGypDependencies": true,
+			"installTools": true
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
 
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/base:alpine3.23",
+	"postCreateCommand": "corepack enable && if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install; fi",
 
-	// Features to add to the dev container. More info: https://containers.dev/features.
-	// "features": {},
-
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
-
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "uname -a",
-
-	// Configure tool-specific properties.
 	"customizations": {
 		"vscode": {
 			"extensions": [
@@ -28,10 +26,13 @@
 				"EditorConfig.EditorConfig",
 				"pflannery.vscode-versionlens",
 				"mikestead.dotenv"
-			]
+			],
+			"settings": {
+				"editor.formatOnSave": true,
+				"editor.tabSize": 2,
+				"files.eol": "\n",
+				"terminal.integrated.defaultProfile.linux": "bash"
+			}
 		}
 	}
-
-	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
-	// "remoteUser": "root"
 }
