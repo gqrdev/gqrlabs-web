@@ -11,8 +11,7 @@
 	background-color: variable.$footer-bg;
 	border-top: 1px solid variable.$border-light;
 	color: variable.$footer-text;
-	padding: variable.$footer-padding-top variable.$container-padding-mobile
-		variable.$footer-padding-bottom;
+	padding: variable.$footer-padding-top variable.$container-padding-mobile variable.$footer-padding-bottom;
 
 	@include mixin.mq(md) {
 		padding-inline: variable.$container-padding-tablet;
@@ -21,37 +20,31 @@
 	@include mixin.mq(lg) {
 		padding-inline: variable.$container-padding-desktop;
 	}
-	
+
 	&__principal-container {
-		@include mixin.max-width;
-		display: grid;
-		grid-template-rows: repeat(4, auto);
-		grid-template-areas:
-			"social"
-			"brand"
-			"legal"
-			"copyright";
-		row-gap: variable.$footer-columns-gap;
+		width: 100%;
+		max-width: variable.$max-width-footer;
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: variable.$footer-columns-gap;
 
 		@include mixin.mq(md) {
-			grid-template-rows: repeat(2, auto);
-			grid-template-columns: repeat(2, auto);
-			grid-template-areas:
-				"brand social"
-				"legal copyright";
+			flex-direction: row;
+			justify-content: space-between;
+			align-items: flex-start;
+			flex-wrap: wrap;
 		}
 	}
 
-	&__brand {
-		grid-area: brand;
+	&__info {
 		display: flex;
 		flex-direction: column;
 		row-gap: variable.$space-3;
+		max-width: 350px;
 
 		@include mixin.mq(md) {
-			display: unset;
-			flex-direction: unset;
-			flex-direction: row;
+			align-items: center;
 			column-gap: variable.$space-4;
 		}
 	}
@@ -65,51 +58,91 @@
 		margin-bottom: unset;
 	}
 
-	&__company-tagline {
-		@include mixin.g-small;
-		margin-bottom: unset;
-		color: inherit;
-	}
-
-	&__legal-area {
-		grid-area: legal;
+	&__links-area {
 		color: inherit;
 		display: flex;
 		flex-direction: column;
 		row-gap: variable.$footer-links-gap;
-
-		@include mixin.mq(md) {
-			flex-direction: row;
-			column-gap: variable.$space-4;
-		}
 	}
 
-	&__legal-link {
+	&__links-title {
+		@include mixin.g-title-5;
+		margin-bottom: unset;
+	}
+
+	&__links {
+		display: flex;
+		flex-direction: column;
+		row-gap: variable.$footer-links-gap;
+	}
+
+	&__link-item {
+		list-style: none;
+	}
+
+	&__link {
 		@include mixin.g-small;
 		color: inherit;
 		margin-bottom: unset;
+		text-decoration: none;
+		transition:
+			color variable.$motion-duration variable.$motion-ease,
+			opacity variable.$motion-duration variable.$motion-ease;
+
+		&:hover,
+		&:focus-visible {
+			color: variable.$footer-text-light;
+		}
+
+		&:focus-visible {
+			outline: 2px solid variable.$footer-accent;
+			outline-offset: 4px;
+		}
+	}
+
+	&__bottom {
+		width: 100%;
+		max-width: variable.$max-width-footer;
+		margin-inline: auto;
+		margin-top: variable.$footer-bottom-margin;
+		padding-top: variable.$footer-bottom-padding;
+		border-top: 1px solid variable.$border-light;
+		text-align: center;
 	}
 
 	&__legal-copyright {
 		@include mixin.g-small;
 		color: inherit;
 		margin-bottom: unset;
-
-		@include mixin.mq(md) {
-			text-align: right;
-		}
 	}
 
 	&__social {
-		grid-area: social;
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, 36px);
 		column-gap: variable.$space-4;
-		place-self: center;
+		justify-self: start;
 
 		@include mixin.mq(md) {
 			column-gap: variable.$space-md;
-			justify-self: end;
+		}
+	}
+
+	&__social-link {
+		display: block;
+		border-radius: 50%;
+		transition:
+			opacity variable.$motion-duration variable.$motion-ease,
+			transform variable.$motion-duration variable.$motion-ease;
+
+		&:hover,
+		&:focus-visible {
+			opacity: 0.78;
+			transform: translateY(-2px);
+		}
+
+		&:focus-visible {
+			outline: 2px solid variable.$footer-accent;
+			outline-offset: 4px;
 		}
 	}
 }

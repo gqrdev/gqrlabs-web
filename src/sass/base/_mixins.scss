@@ -263,9 +263,11 @@
 	@include g-normal;
 	margin-bottom: variable.$margin-bottom-pretitle;
 	text-transform: uppercase;
+	color: variable.$blue-primary-accent;
 
 	@include mq(md) {
 		@include g-normal;
+		color: variable.$blue-primary-accent;
 	}
 
 	&::before {
@@ -310,7 +312,7 @@
 /* Accent */
 @mixin accent {
 	display: inline;
-	color: variable.$blue-primary-accent;
+	/* color: variable.$blue-primary-accent; */
 }
 
 /* Code badge */

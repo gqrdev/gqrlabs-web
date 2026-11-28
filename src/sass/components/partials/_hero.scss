@@ -108,14 +108,21 @@
 	&__description {
 		@include mixin.g-small;
 
+
 		@include mixin.mq(md) {
 			@include mixin.g-normal;
+
+			/* Last of type: margin bottom 18 rem */
+			&:last-of-type {
+				margin-bottom: 2rem;
+			}
 		}
 	}
 
 	/* Actions */
 	&__actions {
 		margin-bottom: variable.$hero-description-gap;
+
 	}
 
 	&__button {
