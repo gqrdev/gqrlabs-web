@@ -1,5 +1,6 @@
 ---
 import "../sass/base/layout/_footer.scss";
+import GQRLabsLogo from "../../public/icons/logo-gqrlabs.png";
 import LinkedinLogo from "../assets/icons/linkedin-logo.png";
 import EmailLogo from "../assets/icons/mail-logo.png";
 import {Image} from "astro:assets";
@@ -10,9 +11,16 @@ const year = new Date().getFullYear();
 <footer class="footer">
 	<div class="footer__principal-container">
 		<div class="footer__info">
-			<div class="footer__company-name">
-				<h2 class="footer__name">GQR Labs</h2>
-			</div>
+			<a href="/" class="footer__logo" aria-label="Ir al inicio">
+				<Image
+					src={GQRLabsLogo}
+					width={40}
+					height={40}
+					densities={[1, 2, 3]}
+					alt=""
+				/>
+				<span class="footer__logo-text">GQR Labs</span>
+			</a>
 			<div class="footer__social" aria-label="Redes sociales">
 				<a
 					href="https://linkedin.com/company/gqrlabs/"
