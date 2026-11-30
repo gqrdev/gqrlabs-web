@@ -32,7 +32,7 @@
 	/* Description */
 	&__description {
 		@include mixin.g-normal;
-		margin-bottom: variable.$hero-description-gap;
+		@include mixin.section-header-gap;
 	}
 
 	&__grid {
@@ -172,7 +172,7 @@
 
 		&--infrastructure {
 			align-items: flex-end;
-			padding-bottom: 11px;
+			padding-bottom: variable.$space-3;
 			gap: variable.$space-1;
 
 			&::before {

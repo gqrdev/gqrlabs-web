@@ -114,7 +114,7 @@
 
 			/* Last of type: margin bottom 18 rem */
 			&:last-of-type {
-				margin-bottom: 2rem;
+				margin-bottom: variable.$space-8;
 			}
 		}
 	}

@@ -293,6 +293,19 @@
 	}
 }
 
+/* Gap between section header and its content */
+@mixin section-header-gap {
+	margin-bottom: variable.$section-header-gap-mobile;
+
+	@include mq(md) {
+		margin-bottom: variable.$section-header-gap-tablet;
+	}
+
+	@include mq(lg) {
+		margin-bottom: variable.$section-header-gap-desktop;
+	}
+}
+
 @mixin background {
 	background-color: variable.$background-section;
 }

@@ -33,7 +33,7 @@
 	&__descriptions {
 		display: flex;
 		flex-direction: column;
-		margin-bottom: variable.$space-3;
+		@include mixin.section-header-gap;
 	}
 
 	&__description {

@@ -34,10 +34,7 @@
 	/* Description */
 	&__description {
 		@include mixin.g-normal;
-
-		@include mixin.mq(md) {
-			margin-bottom: variable.$space-md;
-		}
+		@include mixin.section-header-gap;
 	}
 
 	/* Links Container */

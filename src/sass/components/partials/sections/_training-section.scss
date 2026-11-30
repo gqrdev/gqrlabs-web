@@ -37,15 +37,7 @@
 
 	&__description {
 		@include mixin.g-normal;
-		margin-bottom: variable.$section-header-gap-mobile;
-
-		@include mixin.mq(md) {
-			margin-bottom: variable.$section-header-gap-tablet;
-		}
-
-		@include mixin.mq(lg) {
-			margin-bottom: variable.$section-header-gap-desktop;
-		}
+		@include mixin.section-header-gap;
 	}
 
 	&__topics-header {
