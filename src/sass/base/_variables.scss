@@ -113,19 +113,19 @@ $space-1: 4px;
 $space-2: 8px;
 $space-3: 12px;
 $space-4: 16px;
-$space-5: 24px;
+$space-5: 20px;
 $space-6: 24px;
-$space-7: 24px;
+$space-7: 28px;
 $space-8: 32px;
-$space-9: 32px;
-$space-10: 32px;
+$space-9: 36px;
+$space-10: 40px;
 $space-12: 48px;
-$space-14: 48px;
+$space-14: 56px;
 $space-16: 64px;
-$space-18: 64px;
-$space-20: 64px;
+$space-18: 72px;
+$space-20: 80px;
 $space-24: 96px;
-$space-28: 96px;
+$space-28: 112px;
 $space-32: 128px;
 
 /* Semantic spacing scale */
@@ -145,22 +145,22 @@ $button-padding-block: $space-3;
 $button-padding-inline: $space-sm;
 
 /* Container spacing */
-$container-padding-desktop: $space-md;
-$container-padding-tablet: $space-md;
-$container-padding-mobile: $space-md;
+$container-padding-desktop: $space-9;
+$container-padding-tablet: $space-9;
+$container-padding-mobile: $space-7;
 
 /* Header spacing */
-$header-padding-y: $space-sm;
+$header-padding-y: $space-0;
 $header-gap: $space-8;
 $header-nav-gap: $space-8;
 
 /* Hero spacing */
-$hero-padding-top-desktop: $space-3xl;
-$hero-padding-top-tablet: $space-2xl;
-$hero-padding-top-mobile: $space-xl;
-$hero-padding-bottom-desktop: $space-3xl;
-$hero-padding-bottom-tablet: $space-2xl;
-$hero-padding-bottom-mobile: $space-16;
+$hero-padding-top-desktop: 95px;
+$hero-padding-top-tablet: 95px;
+$hero-padding-top-mobile: 60px;
+$hero-padding-bottom-desktop: $space-20;
+$hero-padding-bottom-tablet: $space-20;
+$hero-padding-bottom-mobile: $space-20;
 $hero-columns-gap: $space-16;
 $hero-stacked-gap: $space-12;
 $hero-eyebrow-gap: $space-4;
@@ -169,16 +169,16 @@ $hero-description-gap: $space-8;
 $hero-buttons-gap: $space-3;
 
 /* Section spacing */
-$section-padding-y-desktop: $space-3xl;
-$section-padding-y-tablet: $space-2xl;
-$section-padding-y-mobile: $space-2xl;
-$section-header-gap-desktop: $space-xl;
-$section-header-gap-tablet: $space-xl;
-$section-header-gap-mobile: $space-lg;
+$section-padding-y-desktop: 90px;
+$section-padding-y-tablet: 90px;
+$section-padding-y-mobile: 70px;
+$section-header-gap-desktop: 43px;
+$section-header-gap-tablet: 43px;
+$section-header-gap-mobile: 43px;
 
 /* Grid spacing */
-$grid-gap: $space-6;
-$grid-gap-small: $space-4;
+$grid-gap: 18px;
+$grid-gap-small: 18px;
 $grid-gap-large: $space-8;
 
 /* Card spacing */
@@ -197,8 +197,8 @@ $cta-padding-y: $space-24;
 $cta-gap: $space-8;
 
 /* Footer spacing */
-$footer-padding-top: $space-2xl;
-$footer-padding-bottom: $space-8;
+$footer-padding-top: 30px;
+$footer-padding-bottom: 30px;
 $footer-columns-gap: $space-12;
 $footer-links-gap: $space-3;
 $footer-bottom-margin: $space-12;
@@ -207,11 +207,15 @@ $footer-bottom-padding: $space-6;
 /* General Layout */
 $page-bottom-margin: $space-8;
 $general-padding: $container-padding-mobile;
-$max-width: 1280px;
-$max-width-header: $max-width;
-$max-width-footer: 1100px;
+$max-width: 1180px;
+$max-width-header: 1252px;
+$max-width-footer: 1180px;
+$section-padding: $section-padding-y-desktop;
+
 /* Section - padding */
+$section-top: $section-padding-y-tablet;
 $padding-top-hero-section: $hero-padding-top-mobile;
+$section-bottom: $space-8;
 
 /* Typography - margins */
 $margin-bottom-heading: $space-md;

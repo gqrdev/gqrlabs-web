@@ -34,7 +34,10 @@
 	/* Description */
 	&__description {
 		@include mixin.g-normal;
-		@include mixin.section-header-gap;
+
+		&:last-of-type {
+			@include mixin.section-header-gap;
+		}
 	}
 
 	/* Timeline */

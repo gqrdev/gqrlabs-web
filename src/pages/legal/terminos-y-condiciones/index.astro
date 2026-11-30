@@ -292,15 +292,7 @@ import Layout from "../../../layouts/Layout.astro";
 
 		&__header {
 			text-align: center;
-			margin-bottom: variable.$section-header-gap-mobile;
-
-			@include mixin.mq(md) {
-				margin-bottom: variable.$section-header-gap-tablet;
-			}
-
-			@include mixin.mq(lg) {
-				margin-bottom: variable.$section-header-gap-desktop;
-			}
+			@include mixin.section-header-gap;
 
 			.terms__eyebrow {
 				@include mixin.g-small;

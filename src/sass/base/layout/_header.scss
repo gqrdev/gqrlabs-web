@@ -23,10 +23,15 @@
 	&__container {
 		margin: 0 auto;
 		padding: variable.$header-padding-y variable.$container-padding-mobile;
+		min-height: 70px;
 
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+
+		@include mixin.mq(sm) {
+			padding-inline: variable.$container-padding-tablet;
+		}
 
 		@include mixin.mq(md) {
 			width: 100%;

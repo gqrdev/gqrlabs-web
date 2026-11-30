@@ -280,11 +280,13 @@
 
 @mixin section {
 	position: relative;
-	min-height: 90dvh;
 	padding: variable.$section-padding-y-mobile variable.$container-padding-mobile;
 
+	@include mq(sm) {
+		padding-inline: variable.$container-padding-tablet;
+	}
+
 	@include mq(md) {
-		min-height: unset;
 		padding: variable.$section-padding-y-tablet variable.$container-padding-tablet;
 	}
 

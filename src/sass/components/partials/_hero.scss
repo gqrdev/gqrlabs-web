@@ -15,10 +15,12 @@
 	overflow: hidden;
 
 	@include mixin.mq(md) {
+		padding-top: variable.$hero-padding-top-tablet;
 		padding-bottom: variable.$hero-padding-bottom-tablet;
 	}
 
 	@include mixin.mq(lg) {
+		padding-top: variable.$hero-padding-top-desktop;
 		padding-bottom: variable.$hero-padding-bottom-desktop;
 	}
 
@@ -112,9 +114,8 @@
 		@include mixin.mq(md) {
 			@include mixin.g-normal;
 
-			/* Last of type: margin bottom 18 rem */
 			&:last-of-type {
-				margin-bottom: variable.$space-8;
+				margin-bottom: variable.$hero-description-gap;
 			}
 		}
 	}
