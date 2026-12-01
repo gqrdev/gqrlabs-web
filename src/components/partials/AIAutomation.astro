@@ -1,0 +1,118 @@
+---
+import "../../sass/components/partials/_ai-automation.scss";
+import { Image } from "astro:assets";
+import RobotImage from "../../assets/technologies/robot.png";
+import AWSImage from "../../assets/technologies/aws.png";
+import DataImage from "../../assets/technologies/data.png";
+---
+
+<section class="ai-automation" id="ia" aria-labelledby="ai-automation-title">
+	<div class="wrapper">
+		<div class="ai-automation__header">
+			<span class="ai-automation__pretitle">IA</span>
+			<h2 class="ai-automation__title" id="ai-automation-title">
+				Automatización e inteligencia artificial
+			</h2>
+		</div>
+
+		<p class="ai-automation__description">
+			Transformamos tus procesos diarios con soluciones inteligentes, seguras y
+			escalables que conectan tus datos con la experiencia de tus clientes.
+		</p>
+
+		<div class="ai-automation__diagram">
+			<article class="ai-automation__node ai-automation__node--chatbot">
+				<Image
+					src={RobotImage}
+					alt="Asistente virtual con inteligencia artificial para empresas"
+					width={90}
+					height={90}
+					fit="contain"
+					class="ai-automation__icon"
+				/>
+
+				<h4 class="ai-automation__label">Asistentes virtuales</h4>
+				<p class="ai-automation__node-description">Adaptados a tu negocio</p>
+
+				<ul class="ai-automation__items">
+					<li class="ai-automation__item">Atención automatizada</li>
+					<li class="ai-automation__item">
+						Respuestas adaptadas a cada necesidad
+					</li>
+					<li class="ai-automation__item">Acceso ágil a la información</li>
+				</ul>
+			</article>
+
+			<span
+				class="ai-automation__link ai-automation__link--chatbot"
+				aria-hidden="true"
+			>
+				<span class="ai-automation__pulse"></span>
+			</span>
+
+			<article class="ai-automation__node ai-automation__node--aws">
+				<Image
+					src={AWSImage}
+					alt="Infraestructura en la nube con Amazon Web Services"
+					width={90}
+					height={90}
+					fit="contain"
+					class="ai-automation__icon"
+				/>
+
+				<h4 class="ai-automation__label">Infraestructura AWS</h4>
+				<p class="ai-automation__node-description">
+					Adaptada a cada proyecto
+				</p>
+
+				<ul class="ai-automation__items">
+					<li class="ai-automation__item">Recursos según el proyecto</li>
+					<li class="ai-automation__item">Crece con tu negocio</li>
+					<li class="ai-automation__item">
+						Servicios para aplicaciones y sistemas
+					</li>
+				</ul>
+			</article>
+
+			<span
+				class="ai-automation__link ai-automation__link--aws"
+				aria-hidden="true"
+			>
+				<span class="ai-automation__pulse"></span>
+			</span>
+
+			<article class="ai-automation__node ai-automation__node--client">
+				<Image
+					src={DataImage}
+					alt="Gestión segura y organizada de la información"
+					width={90}
+					height={90}
+					fit="contain"
+					class="ai-automation__icon"
+				/>
+
+				<h4 class="ai-automation__label">Datos</h4>
+				<p class="ai-automation__node-description">
+					Organizados y accesibles
+				</p>
+
+				<ul class="ai-automation__items">
+					<li class="ai-automation__item">Gestión responsable</li>
+					<li class="ai-automation__item">Acceso controlado</li>
+					<li class="ai-automation__item">
+						Información relevante para cada consulta
+					</li>
+				</ul>
+			</article>
+		</div>
+
+		<div class="ai-automation__line"></div>
+
+		<div class="ai-automation__actions">
+			<p class="ai-automation__hint">¿Buscás una solución con inteligencia artificial?</p>
+			<a href="#contacto" class="ai-automation__cta">
+				Coordinemos una demo
+			</a>
+		</div>
+	</div>
+</section>

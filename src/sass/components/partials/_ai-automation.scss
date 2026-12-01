@@ -1,0 +1,204 @@
+// =========================================================
+// AI Automation
+// =========================================================
+
+@use "sass:color";
+@use "../../base/variables" as variable;
+@use "../../base/mixins" as mixin;
+
+.ai-automation {
+	@include mixin.background-alt;
+	@include mixin.section;
+
+	&__header {
+		@include mixin.header-container;
+	}
+
+	&__pretitle {
+		@include mixin.pretitle;
+	}
+
+	&__title {
+		@include mixin.g-title-1;
+		text-transform: uppercase;
+	}
+
+	&__description {
+		@include mixin.g-normal;
+		@include mixin.section-header-gap;
+		color: variable.$gray;
+	}
+
+	&__diagram {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: variable.$space-6;
+
+		@include mixin.mq(md) {
+			flex-direction: row;
+			align-items: stretch;
+			justify-content: center;
+			gap: variable.$space-2;
+		}
+	}
+
+	&__node {
+		@include mixin.card-surface;
+		@include mixin.card-padding;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: variable.$space-3;
+		width: 100%;
+		max-width: 280px;
+		text-align: center;
+
+		@include mixin.mq(md) {
+			flex: 1 1 0;
+			max-width: 260px;
+			transition:
+				transform variable.$motion-duration variable.$motion-ease,
+				border-color variable.$motion-duration variable.$motion-ease;
+		}
+
+		&--chatbot {
+			color: variable.$tech-cyan;
+			border-color: color.change(variable.$tech-cyan, $alpha: 0.5);
+			background: linear-gradient(135deg, variable.$tech-navy-start, variable.$tech-navy-deep);
+		}
+
+		&--aws {
+			color: variable.$tech-orange;
+			border-color: color.change(variable.$tech-orange, $alpha: 0.7);
+			background: linear-gradient(135deg, variable.$tech-navy-mid, variable.$tech-navy-deep);
+		}
+
+		&--client {
+			color: variable.$tech-green;
+			border-color: color.change(variable.$tech-green, $alpha: 0.7);
+			background: variable.$tech-navy-card;
+		}
+	}
+
+	&__icon {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	&__label {
+		@include mixin.g-title-3;
+		margin-bottom: variable.$space-2xs;
+	}
+
+	&__node-description {
+		@include mixin.g-title-4;
+		margin-bottom: variable.$space-3xs;
+		color: variable.$gray;
+	}
+
+	&__items {
+		@include mixin.g-small;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		gap: variable.$space-2;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: variable.$gray-light;
+
+		@include mixin.mq(md) {
+			margin-top: auto;
+		}
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: variable.$space-2;
+		text-align: left;
+
+		&::before {
+			content: "";
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background-color: variable.$tech-green;
+		}
+	}
+
+	&__link {
+		position: relative;
+		flex-shrink: 0;
+		width: 4px;
+		height: 80px;
+		background-image: repeating-linear-gradient(to bottom, currentColor 0 8px, transparent 8px 16px);
+		animation: ai-automation-flow 1.5s linear infinite;
+
+		@include mixin.mq(md) {
+			width: 64px;
+			height: 2px;
+			align-self: center;
+			background-image: repeating-linear-gradient(to right, currentColor 0 8px, transparent 8px 16px);
+		}
+
+		&--chatbot {
+			color: variable.$tech-cyan;
+		}
+
+		&--aws {
+			color: variable.$tech-green;
+		}
+	}
+
+	&__pulse {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background-color: currentColor;
+		transform: translate(-50%, -50%);
+		animation: ai-automation-pulse 2s infinite;
+	}
+
+	&__line {
+		width: 100px;
+		height: 1px;
+		background-color: variable.$gray-muted;
+		margin-inline: auto;
+		margin-top: variable.$space-8;
+	}
+
+	&__actions {
+		@include mixin.actions;
+		margin-top: variable.$space-8;
+	}
+
+	&__hint {
+		@include mixin.cta-hint;
+	}
+
+	&__cta {
+		@include mixin.cta;
+	}
+}
+
+@keyframes ai-automation-flow {
+	to {
+		background-position: -16px -16px;
+	}
+}
+
+@keyframes ai-automation-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.55;
+	}
+}
