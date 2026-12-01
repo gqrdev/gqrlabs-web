@@ -263,7 +263,7 @@
 	@include g-normal;
 	margin-bottom: variable.$margin-bottom-pretitle;
 	text-transform: uppercase;
-	color: variable.$blue-primary-accent;
+	color: variable.$blue-light;
 
 	@include mq(md) {
 		@include g-normal;
