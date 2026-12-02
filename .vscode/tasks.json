@@ -2,18 +2,18 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Astro Dev Server",
+			"label": "Iniciar Astro Dev",
 			"type": "shell",
-			"command": "pnpm run dev --host 0.0.0.0",
+			"command": "if [ \"$REMOTE_CONTAINERS\" = \"true\" ]; then COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm run dev --host; fi",
 			"isBackground": true,
 			"problemMatcher": [],
-			"runOptions": {
-				"runOn": "folderOpen"
-			},
 			"presentation": {
 				"reveal": "always",
 				"panel": "dedicated",
 				"focus": false
+			},
+			"runOptions": {
+				"runOn": "folderOpen"
 			}
 		}
 	]
