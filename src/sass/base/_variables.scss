@@ -2,34 +2,23 @@
 // Base: Variables
 // =========================================================
 
-/* Colors */
-$blue-primary: #0D47A1;
-$blue-hover: #3b82f6;
-$blue-light: #60a5fa;
-$blue-soft: #93c5fd;
-$blue-bg: #2563eb14;
-$blue-bg-strong: #2563eb24;
-$blue-glow: #2563eb38;
+@use "sass:color";
+
+/* Editable base colors */
 $blue-primary-accent: #2563eb;
-
+$blue-primary: #0d47a1;
 $black-soft: #10151b;
-$black-card: #111820;
-$black-card-hover: #151d26;
-
-$background-section: #0b0f14;
-$background-section-alt: #0a0e14;
-$background-section-cta: #0d316b;
-
-$white: #f8fafc;
-$gray: #94a3b8;
-$gray-light: #cbd5e1;
-$gray-muted: #64748b;
+$surface-primary: #0b0f14;
+$surface-secondary: #19232d;
+$surface-card: #111820;
+$surface-header: #0e1721;
+$surface-footer: #05070a;
+$text-primary: #f8fafc;
+$text-secondary: #94a3b8;
 $success: #1dab51;
 $warning: #c97800;
 $error: #c73a3a;
 $info: #2774a6;
-
-/* Tech diagram */
 $tech-cyan: #38bdf8;
 $tech-green: #36d399;
 $tech-orange: #ff9900;
@@ -38,42 +27,50 @@ $tech-navy-mid: #193b5e;
 $tech-navy-deep: #10243d;
 $tech-navy-card: #102b3c;
 
-/* Topic */
-$border: #94a3b824;
-$border-light: #94a3b814;
-$border-blue: #0d225059;
-$box-shadow-featured: #2563eb1a;
-
-/* Buttons */
-$button-primary: #2563eb;
-$button-primary-hover: #1d4ed8;
-$button-success: #1dab51;
-$button-success-hover: #178f43;
-$button-outline: #0d47a1;
-$button-outline-hover: #08306f;
-$button-text: #f8fafc;
-$button-shadow: #2563eb38;
-$button-radius: 6px;
+/* Derived color variants */
+$blue-hover: color.scale($blue-primary-accent, $lightness: 8%, $saturation: -8%);
+$blue-light: color.scale($blue-primary-accent, $lightness: 18%, $saturation: 8%);
+$blue-soft: color.scale($blue-primary-accent, $lightness: 34%, $saturation: 8%);
+$blue-bg: color.change($blue-primary-accent, $alpha: 0.08);
+$blue-bg-strong: color.change($blue-primary-accent, $alpha: 0.14);
+$blue-glow: color.change($blue-primary-accent, $alpha: 0.22);
+$surface-card-hover: color.scale($surface-card, $lightness: 8%);
+$surface-cta: color.scale($blue-primary, $lightness: 8%);
+$text-light: color.scale($text-secondary, $lightness: 42%);
+$text-muted: color.scale($text-secondary, $lightness: -24%);
+$border-default: color.change($text-secondary, $alpha: 0.14);
+$border-subtle: color.change($text-secondary, $alpha: 0.08);
+$border-accent: color.change($blue-primary, $alpha: 0.35);
+$shadow-accent: color.change($blue-primary-accent, $alpha: 0.1);
+$button-primary: $blue-primary-accent;
+$button-primary-hover: color.scale($blue-primary-accent, $lightness: -10%, $saturation: 4%);
+$button-success: $success;
+$button-success-hover: color.scale($success, $lightness: -10%, $saturation: 4%);
+$button-outline: $blue-primary;
+$button-outline-hover: color.scale($blue-primary, $lightness: -16%);
+$button-text: $text-primary;
+$button-shadow: color.change($blue-primary-accent, $alpha: 0.22);
+$footer-text: $text-secondary;
+$footer-text-light: $text-primary;
+$footer-accent: $blue-primary-accent;
 
 /* Shape, elevation and motion */
+$button-radius: 6px;
 $radius-sm: 6px;
 $radius: 10px;
 $radius-lg: 16px;
 $radius-xl: 24px;
 $radius-full: 999px;
 
-$shadow-sm: 0 1px 3px rgba($black-soft, 0.32), 0 1px 2px rgba($black-soft, 0.24);
-$shadow: 0 4px 12px rgba($black-soft, 0.36), 0 1px 3px rgba($black-soft, 0.24);
-$shadow-lg: 0 16px 40px rgba($black-soft, 0.42), 0 4px 12px rgba($black-soft, 0.28);
+$shadow-sm: 0 1px 3px color.change($black-soft, $alpha: 0.32),
+	0 1px 2px color.change($black-soft, $alpha: 0.24);
+$shadow: 0 4px 12px color.change($black-soft, $alpha: 0.36),
+	0 1px 3px color.change($black-soft, $alpha: 0.24);
+$shadow-lg: 0 16px 40px color.change($black-soft, $alpha: 0.42),
+	0 4px 12px color.change($black-soft, $alpha: 0.28);
 
 $motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 $motion-duration: 180ms;
-
-/* Footer */
-$footer-bg: #05070a;
-$footer-text: #94a3b8;
-$footer-text-light: #f8fafc;
-$footer-accent: #2563eb;
 
 /* Typography */
 $heading-font: "Space Grotesk", sans-serif;
@@ -115,18 +112,15 @@ $space-3: 12px;
 $space-4: 16px;
 $space-5: 20px;
 $space-6: 24px;
-$space-7: 28px;
-$space-8: 32px;
-$space-9: 36px;
-$space-10: 40px;
-$space-12: 48px;
-$space-14: 56px;
-$space-16: 64px;
-$space-18: 72px;
-$space-20: 80px;
-$space-24: 96px;
-$space-28: 112px;
-$space-32: 128px;
+$space-7: 32px;
+$space-8: 40px;
+$space-9: 48px;
+$space-10: 56px;
+$space-11: 64px;
+$space-12: 80px;
+$space-13: 96px;
+$space-14: 120px;
+$space-15: 160px;
 
 /* Semantic spacing scale */
 $space-3xs: $space-1;
@@ -134,55 +128,61 @@ $space-2xs: $space-2;
 $space-xs: $space-3;
 $space-sm: $space-4;
 $space-md: $space-6;
-$space-lg: $space-8;
-$space-xl: $space-12;
-$space-2xl: $space-16;
-$space-3xl: $space-24;
-$space-4xl: $space-32;
+$space-lg: $space-7;
+$space-xl: $space-9;
+$space-2xl: $space-11;
+$space-3xl: $space-13;
+$space-4xl: $space-14;
 
 $button-content-gap: $space-3;
 $button-padding-block: $space-3;
 $button-padding-inline: $space-sm;
 
 /* Container spacing */
-$container-padding-desktop: $space-9;
-$container-padding-tablet: $space-9;
-$container-padding-mobile: $space-7;
+$container-padding-desktop: $space-7;
+$container-padding-tablet: $space-5;
+$container-padding-mobile: $space-4;
 
 /* Header spacing */
-$header-padding-y: $space-0;
-$header-gap: $space-8;
-$header-nav-gap: $space-8;
+$header-padding-y: $space-4;
+$header-gap: $space-7;
+$header-nav-gap: $space-7;
 
 /* Hero spacing */
-$hero-padding-top-desktop: 95px;
-$hero-padding-top-tablet: 95px;
-$hero-padding-top-mobile: 60px;
-$hero-padding-bottom-desktop: $space-20;
-$hero-padding-bottom-tablet: $space-20;
-$hero-padding-bottom-mobile: $space-20;
-$hero-columns-gap: $space-16;
-$hero-stacked-gap: $space-12;
+$hero-padding-top-desktop: $space-15;
+$hero-padding-top-tablet: $space-14;
+$hero-padding-top-mobile: $space-12;
+$hero-padding-bottom-desktop: $space-15;
+$hero-padding-bottom-tablet: $space-14;
+$hero-padding-bottom-mobile: $space-12;
+$hero-columns-gap: $space-11;
+$hero-stacked-gap: $space-9;
 $hero-eyebrow-gap: $space-4;
 $hero-title-gap: $space-6;
-$hero-description-gap: $space-8;
+$hero-description-gap: $space-7;
 $hero-buttons-gap: $space-3;
 
 /* Section spacing */
-$section-padding-y-desktop: 90px;
-$section-padding-y-tablet: 90px;
-$section-padding-y-mobile: 70px;
-$section-header-gap-desktop: 43px;
-$section-header-gap-tablet: 43px;
-$section-header-gap-mobile: 43px;
+$section-padding-y-desktop: $space-12;
+$section-padding-y-tablet: $space-11;
+$section-padding-y-mobile: $space-9;
+$section-header-gap-desktop: $space-9;
+$section-header-gap-tablet: $space-9;
+$section-header-gap-mobile: $space-7;
+$section-gap-mobile: $space-9;
+$section-gap-tablet: $space-11;
+$section-gap-tablet-wide: $space-12;
+$section-gap-desktop: $space-12;
+$section-gap-desktop-wide: $space-13;
+$section-gap-desktop-expanded: $space-14;
 
 /* Grid spacing */
-$grid-gap: 18px;
-$grid-gap-small: 18px;
-$grid-gap-large: $space-8;
+$grid-gap: $space-6;
+$grid-gap-small: $space-4;
+$grid-gap-large: $space-7;
 
 /* Card spacing */
-$card-padding-desktop: $space-8;
+$card-padding-desktop: $space-7;
 $card-padding-tablet: $space-md;
 $card-padding-mobile: $space-6;
 $card-content-gap: $space-sm;
@@ -193,32 +193,32 @@ $mentorship-topic-card-min-height: 130px;
 $mentorship-plan-card-min-height: 560px;
 
 /* CTA spacing */
-$cta-padding-y: $space-24;
-$cta-gap: $space-8;
+$cta-padding-y: $space-13;
+$cta-gap: $space-7;
 
 /* Footer spacing */
-$footer-padding-top: 30px;
-$footer-padding-bottom: 30px;
-$footer-columns-gap: $space-12;
+$footer-padding-top: $space-8;
+$footer-padding-bottom: $space-8;
+$footer-columns-gap: $space-9;
 $footer-links-gap: $space-3;
-$footer-bottom-margin: $space-12;
+$footer-bottom-margin: $space-9;
 $footer-bottom-padding: $space-6;
 
 /* General Layout */
-$page-bottom-margin: $space-8;
+$page-bottom-margin: $space-7;
 $general-padding: $container-padding-mobile;
-$max-width: 1180px;
-$max-width-header: 1252px;
-$max-width-footer: 1180px;
+$max-width: 1200px;
+$max-width-header: 1200px;
+$max-width-footer: 1200px;
 $section-padding: $section-padding-y-desktop;
 
 /* Section - padding */
 $section-top: $section-padding-y-tablet;
 $padding-top-hero-section: $hero-padding-top-mobile;
-$section-bottom: $space-8;
+$section-bottom: $space-7;
 
 /* Typography - margins */
-$margin-bottom-heading: $space-md;
+$margin-bottom-heading: $space-xs;
 $margin-bottom-body: $space-sm;
 $margin-bottom-pretitle: $space-3;
 
@@ -227,8 +227,7 @@ $padding-top-bottom-header: $header-padding-y;
 
 /* Cards */
 $padding-top-card: $space-3;
-$padding-bottom-card: $space-8;
-$background-card: $black-card;
+$padding-bottom-card: $space-7;
 
 /* Footer aliases */
 $padding-top-footer: $footer-padding-top;

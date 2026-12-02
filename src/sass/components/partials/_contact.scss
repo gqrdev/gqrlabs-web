@@ -6,9 +6,8 @@
 @use "../../base/mixins" as mixin;
 
 .contact {
-	@include mixin.background;
+	@include mixin.background-alt;
 	@include mixin.section;
-	@include mixin.max-width;
 	min-height: unset;
 
 	/* Header */

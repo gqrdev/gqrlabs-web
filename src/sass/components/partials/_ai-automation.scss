@@ -7,7 +7,7 @@
 @use "../../base/mixins" as mixin;
 
 .ai-automation {
-	@include mixin.background-alt;
+	@include mixin.background;
 	@include mixin.section;
 
 	&__header {
@@ -26,7 +26,7 @@
 	&__description {
 		@include mixin.g-normal;
 		@include mixin.section-header-gap;
-		color: variable.$gray;
+		color: variable.$text-secondary;
 	}
 
 	&__diagram {
@@ -94,7 +94,7 @@
 	&__node-description {
 		@include mixin.g-title-4;
 		margin-bottom: variable.$space-3xs;
-		color: variable.$gray;
+		color: variable.$text-secondary;
 	}
 
 	&__items {
@@ -106,7 +106,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		color: variable.$gray-light;
+		color: variable.$text-light;
 
 		@include mixin.mq(md) {
 			margin-top: auto;
@@ -167,14 +167,14 @@
 	&__line {
 		width: 100px;
 		height: 1px;
-		background-color: variable.$gray-muted;
+		background-color: variable.$text-muted;
 		margin-inline: auto;
-		margin-top: variable.$space-8;
+		margin-top: variable.$space-7;
 	}
 
 	&__actions {
 		@include mixin.actions;
-		margin-top: variable.$space-8;
+		margin-top: variable.$space-7;
 	}
 
 	&__hint {

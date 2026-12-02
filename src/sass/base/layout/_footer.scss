@@ -8,8 +8,8 @@
 .footer {
 	@include mixin.section;
 	min-height: unset;
-	background-color: variable.$footer-bg;
-	border-top: 1px solid variable.$border-light;
+	background-color: variable.$surface-footer;
+	border-top: 1px solid variable.$border-subtle;
 	color: variable.$footer-text;
 	padding: variable.$footer-padding-top variable.$container-padding-mobile variable.$footer-padding-bottom;
 
@@ -55,7 +55,7 @@
 		display: flex;
 		align-items: center;
 		gap: variable.$space-3;
-		color: variable.$white;
+		color: variable.$text-primary;
 		text-decoration: none;
 		transition:
 			opacity variable.$motion-duration variable.$motion-ease,
@@ -123,7 +123,7 @@
 		margin-inline: auto;
 		margin-top: variable.$footer-bottom-margin;
 		padding-top: variable.$footer-bottom-padding;
-		border-top: 1px solid variable.$border-light;
+		border-top: 1px solid variable.$border-subtle;
 		text-align: center;
 	}
 

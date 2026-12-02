@@ -6,7 +6,7 @@
 @use "../../base/mixins" as mixin;
 
 .howto {
-	@include mixin.background;
+	@include mixin.background-alt;
 	@include mixin.section;
 
 	/* Pretitle */
@@ -65,8 +65,8 @@
 
 		&:hover {
 			@include mixin.mq(md) {
-				background: variable.$black-card-hover;
-				border-color: variable.$border-blue;
+				background: variable.$surface-card-hover;
+				border-color: variable.$border-accent;
 				box-shadow: variable.$shadow;
 				transform: translateY(-4px);
 
@@ -94,7 +94,7 @@
 
 		&-description {
 			@include mixin.g-small;
-			color: variable.$gray;
+			color: variable.$text-secondary;
 			margin-bottom: unset;
 		}
 	}

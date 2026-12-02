@@ -24,7 +24,7 @@
 @mixin heading-font($extrabold: false) {
 	line-height: variable.$heading-line-height;
 	font-family: variable.$heading-font;
-	color: variable.$white;
+	color: variable.$text-primary;
 	margin-bottom: variable.$margin-bottom-heading;
 
 	@if $extrabold {
@@ -87,7 +87,7 @@
 @mixin body-font($extrabold: false) {
 	line-height: variable.$body-line-height;
 	font-family: variable.$body-font;
-	color: variable.$white;
+	color: variable.$text-primary;
 	margin-bottom: variable.$margin-bottom-body;
 
 	@if $extrabold {
@@ -249,8 +249,8 @@
 }
 
 @mixin card-surface {
-	background: variable.$black-card;
-	border: 1px solid variable.$border;
+	background: variable.$surface-card;
+	border: 1px solid variable.$border-default;
 	border-radius: variable.$radius;
 	box-shadow: variable.$shadow-sm;
 }
@@ -308,13 +308,25 @@
 	}
 }
 
+@mixin section-gap($tablet: variable.$section-gap-tablet,
+	$desktop: variable.$section-gap-desktop) {
+	margin-top: variable.$section-gap-mobile;
+
+	@include mq(md) {
+		margin-top: $tablet;
+	}
+
+	@include mq(lg) {
+		margin-top: $desktop;
+	}
+}
+
 @mixin background {
-	background-color: variable.$background-section;
+	background-color: variable.$surface-primary;
 }
 
 @mixin background-alt {
-	background-color: variable.$background-section-alt;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='72' viewBox='0 0 36 72'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.02'%3E%3Cpath d='M2 6h12L8 18 2 6zm18 36h12l-6 12-6-12z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+	background-color: variable.$surface-secondary;
 }
 
 /* Header container */
@@ -350,7 +362,7 @@
 	display: grid;
 	grid-template-columns: 1fr;
 	row-gap: variable.$grid-gap-small;
-	margin-bottom: variable.$space-12;
+	margin-bottom: variable.$space-9;
 
 	@include mq(md) {
 		grid-template-columns: repeat(3, 1fr);
@@ -367,7 +379,7 @@
 
 	@include mq(md) {
 		align-items: center;
-		gap: variable.$space-8;
+		gap: variable.$space-7;
 	}
 }
 
@@ -381,7 +393,7 @@
 @mixin cta-hint {
 	@include g-big;
 	margin-bottom: unset;
-	color: variable.$gray-light;
+	color: variable.$text-light;
 	text-transform: uppercase;
 	text-align: center;
 }

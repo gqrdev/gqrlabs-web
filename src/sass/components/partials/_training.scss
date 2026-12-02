@@ -7,7 +7,7 @@
 @use "sass:color";
 
 .training {
-	@include mixin.background-alt;
+	@include mixin.background;
 	@include mixin.section;
 
 	/* Pretitle */
@@ -51,7 +51,7 @@
 			minmax(variable.$home-card-min-height, 1fr);
 		align-items: stretch;
 		width: 100%;
-		margin-bottom: variable.$space-8;
+		margin-bottom: variable.$space-7;
 
 		@include mixin.mq(md) {
 			display: grid;
@@ -131,10 +131,10 @@
 		width: 18px;
 		height: 18px;
 		margin: variable.$space-6 0;
-		background: variable.$background-card;
+		background: variable.$surface-card;
 		border: 3px solid variable.$blue-primary-accent;
 		border-radius: 50%;
-		box-shadow: 0 0 0 5px variable.$background-card;
+		box-shadow: 0 0 0 5px variable.$surface-card;
 
 		@include mixin.mq(md) {
 			transition:
@@ -151,7 +151,7 @@
 				background: variable.$blue-primary-accent;
 				transform: scale(1.15);
 				box-shadow:
-					0 0 0 5px variable.$background-card,
+					0 0 0 5px variable.$surface-card,
 					0 0 18px rgba(37, 99, 235, 0.25);
 			}
 		}

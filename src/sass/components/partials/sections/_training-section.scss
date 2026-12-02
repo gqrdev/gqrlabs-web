@@ -7,14 +7,16 @@
 
 .mentorships-section {
 	@include mixin.section;
-	padding-top: variable.$hero-padding-top-mobile;
+	padding-bottom: variable.$space-9;
 
 	@include mixin.mq(md) {
-		padding-top: variable.$hero-padding-top-tablet;
+		padding-top: variable.$space-13;
+		padding-bottom: variable.$space-11;
 	}
 
 	@include mixin.mq(lg) {
-		padding-top: variable.$hero-padding-top-desktop;
+		padding-top: variable.$space-14;
+		padding-bottom: variable.$space-11;
 	}
 
 	/* Hero */
@@ -37,7 +39,11 @@
 
 	&__description {
 		@include mixin.g-normal;
-		@include mixin.section-header-gap;
+		margin-bottom: 0;
+	}
+
+	&__topics {
+		@include mixin.section-gap;
 	}
 
 	&__topics-header {
@@ -54,6 +60,7 @@
 
 	&__topics-list {
 		@include mixin.grid;
+		margin-bottom: 0;
 		grid-auto-rows: 1fr;
 		row-gap: variable.$grid-gap-small;
 
@@ -84,8 +91,8 @@
 			&:hover {
 				cursor: default;
 				user-select: none;
-				background: variable.$black-card-hover;
-				border-color: variable.$border-blue;
+				background: variable.$surface-card-hover;
+				border-color: variable.$border-accent;
 				transform: translateY(-2px);
 			}
 		}
@@ -106,12 +113,16 @@
 	&__topic-description {
 		@include mixin.g-small;
 		margin: 0;
-		color: variable.$gray;
+		color: variable.$text-secondary;
 		line-height: 1.7;
 	}
 
 	/* Plans header */
 	&__plans-header {
+		@include mixin.section-gap(
+			$tablet: variable.$section-gap-tablet-wide,
+			$desktop: variable.$section-gap-desktop-expanded
+		);
 		text-align: center;
 	}
 
@@ -122,12 +133,13 @@
 
 	&__plans-description {
 		@include mixin.g-normal;
-		color: variable.$gray;
+		color: variable.$text-secondary;
 	}
 
 	/* Plans */
 	&__plans {
 		@include mixin.grid;
+		margin-bottom: 0;
 		grid-auto-rows: 1fr;
 		column-gap: variable.$grid-gap;
 		justify-content: center;
@@ -141,12 +153,15 @@
 	/* CTA */
 	&__cta {
 		@include mixin.max-width;
+		@include mixin.section-gap(
+			$desktop: variable.$section-gap-desktop-wide
+		);
 		position: relative;
 		overflow: hidden;
 		@include mixin.card-padding;
 		border-radius: variable.$radius-lg;
 		box-shadow: 0 30px 80px rgba(variable.$blue-primary, 0.12);
-		margin-bottom: variable.$space-12;
+		margin-bottom: 0;
 
 		@include mixin.mq(md) {
 			padding: variable.$space-lg;
@@ -167,7 +182,7 @@
 			@include mixin.g-normal;
 			margin-bottom: unset;
 			text-align: center;
-			color: variable.$gray-light;
+			color: variable.$text-light;
 
 			@include mixin.mq(md) {
 				text-align: left;
@@ -182,7 +197,7 @@
 			top: -250px;
 			right: -100px;
 			border-radius: 50%;
-			background: rgba(variable.$white, 0.08);
+			background: rgba(variable.$text-primary, 0.08);
 		}
 
 		&::after {
@@ -223,16 +238,22 @@
 	/* FAQ */
 	&__faq {
 		@include mixin.max-width;
+		@include mixin.section-gap(
+			$tablet: variable.$section-gap-tablet-wide
+		);
 	}
 
 	&__faq-cta {
 		@include mixin.max-width;
+		@include mixin.section-gap(
+			$tablet: variable.$section-gap-tablet-wide,
+			$desktop: variable.$section-gap-desktop-expanded
+		);
 		position: relative;
 		overflow: hidden;
 		@include mixin.card-padding;
 		border-radius: variable.$radius-lg;
 		box-shadow: 0 30px 80px rgba(variable.$blue-primary, 0.12);
-		margin-top: variable.$space-12;
 		margin-bottom: 0;
 
 		@include mixin.mq(md) {
@@ -251,7 +272,7 @@
 			height: 380px;
 			top: -250px;
 			right: -100px;
-			background: rgba(variable.$white, 0.08);
+			background: rgba(variable.$text-primary, 0.08);
 		}
 
 		&::after {
@@ -290,7 +311,7 @@
 		@include mixin.g-normal;
 		margin-bottom: unset;
 		text-align: center;
-		color: variable.$gray-light;
+		color: variable.$text-light;
 
 		@include mixin.mq(md) {
 			text-align: left;
@@ -314,7 +335,7 @@
 
 	&__faq-description {
 		@include mixin.g-normal;
-		color: variable.$gray;
+		color: variable.$text-secondary;
 
 		@include mixin.mq(md) {
 			text-align: center;
@@ -322,11 +343,11 @@
 	}
 
 	&__faq-list {
-		border-top: 1px solid variable.$border;
+		border-top: 1px solid variable.$border-default;
 	}
 
 	&__faq-item {
-		border-bottom: 1px solid variable.$border;
+		border-bottom: 1px solid variable.$border-default;
 
 		&:is([open], .is-open) {
 			.mentorships-section__faq-question {
@@ -350,7 +371,7 @@
 		list-style: none;
 		gap: variable.$space-2;
 		padding: variable.$space-3 variable.$space-1;
-		color: variable.$gray-light;
+		color: variable.$text-light;
 		@include mixin.g-normal;
 		margin-bottom: unset;
 
@@ -366,7 +387,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			border: 1px solid variable.$border-blue;
+			border: 1px solid variable.$border-accent;
 			border-radius: 50%;
 			color: variable.$blue-light;
 			font-size: 18px;
@@ -379,7 +400,7 @@
 
 		@include mixin.mq(md) {
 			&:hover {
-				color: variable.$white;
+				color: variable.$text-primary;
 
 				&::after {
 					background: variable.$blue-bg;
@@ -406,11 +427,11 @@
 			margin: 0;
 			padding: 0 variable.$space-1;
 			@include mixin.g-small;
-			color: variable.$gray;
+			color: variable.$text-secondary;
 			line-height: 1.8;
 
 			@include mixin.mq(md) {
-				padding-right: variable.$space-16;
+				padding-right: variable.$space-11;
 			}
 
 			strong {
@@ -455,7 +476,7 @@
 		align-items: center;
 		gap: variable.$space-1;
 		padding: variable.$space-1 variable.$space-3;
-		border: 1px solid variable.$border-blue;
+		border: 1px solid variable.$border-accent;
 		border-radius: variable.$radius-sm;
 		color: variable.$blue-light;
 		@include mixin.g-smaller;
@@ -490,7 +511,7 @@
 	}
 
 	&__description {
-		color: variable.$gray;
+		color: variable.$text-secondary;
 	}
 
 	/* Includes */
@@ -509,7 +530,7 @@
 	&__item {
 		position: relative;
 		padding-left: variable.$space-md;
-		color: variable.$gray-light;
+		color: variable.$text-light;
 		@include mixin.g-small;
 		margin-bottom: unset;
 
@@ -542,6 +563,6 @@
 
 	/* Featured */
 	&--featured {
-		box-shadow: 0 10px 30px variable.$box-shadow-featured;
+		box-shadow: 0 10px 30px variable.$shadow-accent;
 	}
 }
