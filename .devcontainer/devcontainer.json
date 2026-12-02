@@ -12,7 +12,7 @@
 		"ghcr.io/devcontainers/features/github-cli:1": {}
 	},
 
-	"postCreateCommand": "corepack enable && if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install; fi",
+	"postCreateCommand": "corepack enable && export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 && if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install; fi",
 
 	"customizations": {
 		"vscode": {
