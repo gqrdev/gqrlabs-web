@@ -159,10 +159,6 @@
 		}
 	}
 
-	&__title {
-		text-transform: uppercase;
-	}
-
 	&__actions {
 		@include mixin.actions;
 	}

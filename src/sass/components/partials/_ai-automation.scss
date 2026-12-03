@@ -20,7 +20,6 @@
 
 	&__title {
 		@include mixin.g-title-1;
-		text-transform: uppercase;
 	}
 
 	&__description {
